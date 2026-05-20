@@ -132,41 +132,7 @@ def native_execute(
     device : Device, default = None
         The device to execute the kernel on. If None, use the current device
     """
-
-    # load the kernel file
-    def load_file(anchor, filename):
-        """Load the opencl kernel file as a string"""
-        if anchor is None:
-            kernel = Path(filename).read_text()
-        else:
-            kernel = (Path(anchor).parent / filename).read_text()
-        return kernel
-
-    # test if kernel_source ends with .cl or .cu
-    if kernel_source.endswith(".cl") or kernel_source.endswith(".cu"):
-        kernel_source = load_file(anchor, kernel_source)
-
-    # manage the device if not given
-    if not device:
-        device = get_device()
-
-    # manage global range
-    if not isinstance(global_size, tuple):
-        if isinstance(global_size, list) or isinstance(global_size, np.ndarray):
-            global_size = tuple(global_size)
-        else:
-            global_size = (global_size,)
-
-    # manage local range
-    if not isinstance(local_size, tuple):
-        if isinstance(local_size, list) or isinstance(local_size, np.ndarray):
-            local_size = tuple(local_size)
-        else:
-            local_size = (local_size,)
-
-    _get_backend()._native_execute(
-        device, kernel_name, kernel_source, parameters, global_size, local_size
-    )
+    pass
 
 
 def evaluate(expression: str, parameters: dict) -> Array:
@@ -191,36 +157,4 @@ def evaluate(expression: str, parameters: dict) -> Array:
     Array
         The result of the expression evaluation as an Array object.
     """
-
-    # get the device from the first Array parameter, if any else use get_device()
-    device = None
-    for value in parameters.values():
-        if isinstance(value, Array):
-            device = value.device
-            break
-    if device is None:
-        device = get_device()
-
-    # convert all numpy arrays in parameters to Array objects
-    for key, value in parameters.items():
-        if isinstance(value, np.ndarray):
-            parameters[key] = push(value, device=device)
-
-    # check that all Array parameters have the same shape and get the shape
-    out_shape = None
-    for value in parameters.values():
-        if isinstance(value, Array):
-            if out_shape is None:
-                out_shape = value.shape
-            elif out_shape != value.shape:
-                raise ValueError("All Array parameters must have the same shape")
-
-    # Default to (1, 1) shape if no Array parameters found (all scalar)
-    if out_shape is None:
-        out_shape = (1, 1)
-
-    out = create(out_shape, dtype=np.float32, device=device)
-    _get_backend()._evaluate(
-        device=device, expression=expression, parameters=parameters, output=out
-    )
-    return out
+    pass

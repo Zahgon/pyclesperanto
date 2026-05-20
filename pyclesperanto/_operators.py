@@ -52,108 +52,27 @@ _supported_numeric_types = tuple(cl_buffer_datatype_dict.keys())
 
 def _astype(self, dtype: type):
     """Convert the Array to a different data type."""
-    if dtype not in _supported_numeric_types:
-        raise ValueError(
-            "dtype "
-            + str(dtype)
-            + " not supported. Use one of "
-            + str(_supported_numeric_types)
-        )
-    if dtype == self.dtype:
-        return self
-
-    from ._memory import create_like
-    from ._tier1 import copy
-
-    result = create_like(self, dtype=dtype)
-    copy(input_image=self, output_image=result)
-    return result
+    pass
 
 
 def _max(self, axis: Optional[int] = None, out=None):
     """Return the maximum value in the Array, or along an axis if specified."""
-    from ._tier1 import maximum_x_projection, maximum_y_projection, maximum_z_projection
-    from ._tier2 import maximum_of_all_pixels
-
-    if axis == 0:
-        result = maximum_z_projection(self)
-    elif axis == 1:
-        result = maximum_y_projection(self)
-    elif axis == 2:
-        result = maximum_x_projection(self)
-    elif axis is None:
-        result = maximum_of_all_pixels(self)
-    else:
-        raise ValueError("Axis " + str(axis) + " not supported")
-    if out is not None:
-        if isinstance(out, (_get_array_class(), np.ndarray)):
-            np.copyto(out, result.get().astype(out.dtype))
-        else:
-            out = result
-    return result
+    pass
 
 
 def _min(self, axis: Optional[int] = None, out=None):
     """Return the minimum value in the Array, or along an axis if specified."""
-    from ._tier1 import minimum_x_projection, minimum_y_projection, minimum_z_projection
-    from ._tier2 import minimum_of_all_pixels
-
-    if axis == 0:
-        result = minimum_z_projection(self)
-    elif axis == 1:
-        result = minimum_y_projection(self)
-    elif axis == 2:
-        result = minimum_x_projection(self)
-    elif axis is None:
-        result = minimum_of_all_pixels(self)
-    else:
-        raise ValueError("Axis " + str(axis) + " not supported")
-    if out is not None:
-        if isinstance(out, (_get_array_class(), np.ndarray)):
-            np.copyto(out, result.get().astype(out.dtype))
-    return result
+    pass
 
 
 def _sum(self, axis: Optional[int] = None, out=None):
     """Return the sum of the Array, or along an axis if specified."""
-    from ._tier1 import sum_x_projection, sum_y_projection, sum_z_projection
-    from ._tier2 import sum_of_all_pixels
-
-    if axis == 0:
-        result = sum_z_projection(self)
-    elif axis == 1:
-        result = sum_y_projection(self)
-    elif axis == 2:
-        result = sum_x_projection(self)
-    elif axis is None:
-        result = sum_of_all_pixels(self)
-    else:
-        raise ValueError("Axis " + str(axis) + " not supported")
-    if out is not None:
-        if isinstance(out, (_get_array_class(), np.ndarray)):
-            np.copyto(out, result.get().astype(out.dtype))
-    return result
+    pass
 
 
 def _std(self, axis: Optional[int] = None, out=None):
     """Return the std of the Array, or along an axis if specified."""
-    from ._tier1 import std_x_projection, std_y_projection, std_z_projection
-    from ._tier4 import standard_deviation_of_all_pixels
-
-    if axis == 0:
-        result = std_z_projection(self)
-    elif axis == 1:
-        result = std_y_projection(self)
-    elif axis == 2:
-        result = std_x_projection(self)
-    elif axis is None:
-        result = standard_deviation_of_all_pixels(self)
-    else:
-        raise ValueError("Axis " + str(axis) + " not supported")
-    if out is not None:
-        if isinstance(out, (_get_array_class(), np.ndarray)):
-            np.copyto(out, result.get().astype(out.dtype))
-    return result
+    pass
 
 
 def __pos__(x1):
@@ -386,20 +305,12 @@ def __iter__(self):
 # adapted from https://github.com/napari/napari/blob/d6bc683b019c4a3a3c6e936526e29bbd59cca2f4/napari/utils/notebook_display.py#L54-L73
 def _figure_to_png(fig):
     """Standalone helper — convert a Figure to PNG bytes."""
-    from io import BytesIO
-
-    with BytesIO() as file_obj:
-        fig.savefig(file_obj, format="png")
-        file_obj.seek(0)
-        return file_obj.read()
+    pass
 
 
 def _png_to_html(png):
     """Standalone helper — convert PNG bytes to an HTML img tag."""
-    import base64
-
-    url = "data:image/png;base64," + base64.b64encode(png).decode("utf-8")
-    return f'<img src="{url}"></img>'
+    pass
 
 
 def __repr_html__(self):
@@ -493,85 +404,16 @@ def __repr_html__(self):
 
 def _is_fancy_index(index, ndim):
     """Return True if *index* is a sequence of coordinate arrays (fancy indexing)."""
-    if not isinstance(index, (tuple, list, np.ndarray)):
-        return False
-    if len(index) != ndim:
-        return False
-    first = index[0]
-    return first is not None and isinstance(first, (tuple, list, np.ndarray))
+    pass
 
 
-def _parse_index(index, shape):
-    ndim = len(shape)
-
-    if not isinstance(index, tuple):
-        index = (index,)
-
-    if len(index) > ndim:
-        raise IndexError(
-            f"too many indices for array: array is {ndim}-dimensional, "
-            f"but {len(index)} were indexed"
-        )
-
-    # Expand ellipsis BEFORE determining which axes are scalar-indexed
-    index = _process_ellipsis_into_slice(index, shape)
-    index = _trim_index_to_shape(index, shape)
-
-    squeeze_axes = [
-        i for i, idx in enumerate(index) if isinstance(idx, (int, float, np.integer))
-    ]
-
-    slice_list = [[0, s, 1] for s in shape]
-    for i, idx in enumerate(index):
-        if isinstance(idx, slice):
-            slice_list[i] = [idx.start, idx.stop, idx.step]
-        elif isinstance(idx, _INTEGER_TYPES):
-            slice_list[i] = [
-                idx,
-                idx + 1 if idx >= 0 else idx - 1,
-                None,
-            ]
-
-    _, range_x, range_y, range_z = _compute_range(slice_list, shape)
-
-    origin = [range_z[0], range_y[0], range_x[0]]
-    region = [
-        abs(range_z[1] - range_z[0]) or 1,
-        abs(range_y[1] - range_y[0]) or 1,
-        abs(range_x[1] - range_x[0]) or 1,
-    ]
-    steps = [range_z[2], range_y[2], range_x[2]]
-
-    return origin, region, steps, squeeze_axes, range_x, range_y, range_z
 
 
 def _compute_dst_shape(region, steps, squeeze_axes, ndim):
     """Compute the output shape after slicing, honouring squeezed (scalar-indexed) axes."""
-    # Full 3-D stepped shape
-    full = [int(abs(r / s)) for r, s in zip(region, steps)]
-    # Map back to the original ndim (region is always 3-D internally)
-    offset = 3 - ndim
-    out = full[offset:]
-    # Drop axes that were scalar-indexed
-    return [s for i, s in enumerate(out) if i not in squeeze_axes]
+    pass
 
 
-def _reshape_result(result, dst_shape, region):
-    if result.shape == tuple(dst_shape):
-        return result
-
-    ndim = len(dst_shape)
-
-    # Pad to 3D for the C++ reshape call
-    while len(dst_shape) < 3:
-        dst_shape.insert(0, 1)
-
-    return result.reshape(
-        width=int(dst_shape[-1]),
-        height=int(dst_shape[-2]),
-        depth=int(dst_shape[-3]),
-        dimension=ndim,
-    )
 
 
 # ---------------------------------------------------------------------------
@@ -581,42 +423,11 @@ def _reshape_result(result, dst_shape, region):
 
 def _swap_first_last(index):
     """Swap first and last coordinate arrays (X↔Z / X↔Y) for clesperanto's X-Y-Z order."""
-    index = list(index)
-    index[0], index[-1] = index[-1], index[0]
-    return index
+    pass
 
 
-def _fancy_getitem(self, index):
-    if len(index[0]) == 0:
-        return []
-
-    from ._memory import push
-    from ._tier1 import read_values_from_positions
-
-    positions = push(np.asarray(_swap_first_last(index)))
-    return read_values_from_positions(self, positions)
 
 
-def _fancy_setitem(self, index, value):
-    if len(index[0]) == 0:
-        return
-
-    from ._memory import create, push
-    from ._tier1 import write_values_to_positions
-    from ._tier2 import concatenate_along_y
-
-    positions = push(np.asarray(_swap_first_last(index)))
-    num_positions = positions.shape[-1]
-
-    if isinstance(value, (int, float)):
-        scalar = value  # save before reassigning
-        value_shape = [1] * len(self.shape)
-        value_shape[-1] = num_positions
-        value = create(value_shape)
-        value.fill(scalar)
-
-    values_and_positions = concatenate_along_y(positions, value)
-    write_values_to_positions(values_and_positions, self)
 
 
 # ---------------------------------------------------------------------------

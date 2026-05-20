@@ -50,73 +50,7 @@ def imshow(
     continue_drawing: float
         True: the next shown image can be visualized on top of the current one, e.g. with alpha = 0.5
     """
-    if len(image.shape) == 3:
-        from ._tier1 import maximum_z_projection
-
-        image = pull(maximum_z_projection(image))
-
-    image = pull(image)
-
-    if color_map is not None:
-        import warnings
-
-        warnings.warn(
-            "The imshow parameter color_map is deprecated. Use colormap instead."
-        )
-        if colormap is None:
-            colormap = color_map
-
-    if labels:
-        if not hasattr(imshow, "colormap"):
-            from numpy.random import MT19937, RandomState, SeedSequence
-
-            rs = RandomState(MT19937(SeedSequence(3)))
-            lut = rs.rand(65537, 3)
-            lut[0, :] = 0
-            # these are the first four colours from matplotlib's default
-            lut[1] = [0.12156862745098039, 0.4666666666666667, 0.7058823529411765]
-            lut[2] = [1.0, 0.4980392156862745, 0.054901960784313725]
-            lut[3] = [0.17254901960784313, 0.6274509803921569, 0.17254901960784313]
-            lut[4] = [0.8392156862745098, 0.15294117647058825, 0.1568627450980392]
-            colormap = ListedColormap(lut)
-
-        if min_display_intensity is None:
-            min_display_intensity = 0
-        if max_display_intensity is None:
-            max_display_intensity = 65536
-
-    if colormap is None:
-        colormap = "Greys_r"
-
-    cmap = colormap
-    if plot is None:
-        import matplotlib.pyplot as plt
-
-        plt.imshow(
-            image,
-            cmap=cmap,
-            vmin=min_display_intensity,
-            vmax=max_display_intensity,
-            interpolation="nearest",
-            alpha=alpha,
-        )
-        if colorbar:
-            plt.colorbar()
-        if not continue_drawing:
-            plt.show()
-    else:
-        plot.imshow(
-            image,
-            cmap=cmap,
-            vmin=min_display_intensity,
-            vmax=max_display_intensity,
-            interpolation="nearest",
-            alpha=alpha,
-        )
-        if colorbar:
-            plot.colorbar()
-    if title is not None:
-        plt.title(title)
+    pass
 
 
 def operations(
@@ -135,42 +69,7 @@ def operations(
     -------
     dict of str : Callable function
     """
-
-    import pyclesperanto as cle
-
-    if isinstance(must_have_categories, str):
-        must_have_categories = [must_have_categories]
-    if isinstance(must_not_have_categories, str):
-        must_have_categories = [must_not_have_categories]
-
-    result = {}
-
-    # retrieve all operations and cache the result for later reuse
-    if not hasattr(operations, "_all") or operations._all is None:
-        operations._all = getmembers(cle, isfunction)
-
-    # filter operations according to given constraints
-    for operation_name, operation in operations._all:
-        keep_it = True
-        if hasattr(operation, "categories") and operation.categories is not None:
-            if must_have_categories is not None:
-                if not all(
-                    item in operation.categories for item in must_have_categories
-                ):
-                    keep_it = False
-
-            if must_not_have_categories is not None:
-                if any(
-                    item in operation.categories for item in must_not_have_categories
-                ):
-                    keep_it = False
-        else:
-            if must_have_categories is not None:
-                keep_it = False
-        if keep_it:
-            result[operation_name] = operation
-
-    return result
+    pass
 
 
 def operation(name: str) -> Callable:
@@ -185,8 +84,7 @@ def operation(name: str) -> Callable:
     -------
         Callable function
     """
-    dict = operations()
-    return dict[name]
+    pass
 
 
 def search_operation_names(name: str) -> list:
@@ -203,4 +101,4 @@ def search_operation_names(name: str) -> list:
     list
         list of operation names containing the given string
     """
-    return [a for a in list(operations().keys()) if name in a]
+    pass

@@ -120,17 +120,4 @@ def fft_smooth_shape(
     tuple
         The shape for FFT smoothing.
     """
-    length = len(shape)
-
-    if isinstance(shape, Tuple):
-        shape = list(shape)
-
-    if len(shape) > 3:
-        shape = shape[:3]
-
-    shape = [int(s) for s in shape]
-
-    if len(shape) < 3:
-        shape = shape + [0] * (3 - len(shape))
-
-    return _get_backend()._fft_smooth_shape(shape)[:length]
+    pass

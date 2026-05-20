@@ -71,7 +71,7 @@ def create_like(
     Array
         Created an empty Array on the device
     """
-    return create(array.shape, dtype, mtype, device)
+    pass
 
 
 def push(
@@ -227,7 +227,7 @@ def zeros(shape, dtype=None, mtype="buffer", device=None):
     Array
         The created array.
     """
-    return Array.zeros(shape, dtype=dtype, mtype=mtype, device=device)
+    pass
 
 
 def zeros_like(arr, dtype=None, mtype="buffer", device=None):
@@ -249,7 +249,7 @@ def zeros_like(arr, dtype=None, mtype="buffer", device=None):
     Array
         The created array.
     """
-    return Array.zeros_like(arr, dtype=dtype, mtype=mtype, device=device)
+    pass
 
 
 def ones(shape, dtype=None, mtype="buffer", device=None):
@@ -271,7 +271,7 @@ def ones(shape, dtype=None, mtype="buffer", device=None):
     Array
         The created array.
     """
-    return Array.ones(shape, dtype=dtype, mtype=mtype, device=device)
+    pass
 
 
 def ones_like(arr, dtype=None, mtype="buffer", device=None):
@@ -294,7 +294,7 @@ def ones_like(arr, dtype=None, mtype="buffer", device=None):
     Array
         The created array.
     """
-    return Array.ones_like(arr, dtype=dtype, mtype=mtype, device=device)
+    pass
 
 
 def from_dlpack(object, *, device=None, copy=None):
@@ -323,4 +323,4 @@ def from_dlpack(object, *, device=None, copy=None):
     Array
         A cle Array sharing or copying the data from ext_tensor.
     """
-    return Array.from_dlpack(object, device=device, copy=copy)
+    pass

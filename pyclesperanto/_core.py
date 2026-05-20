@@ -10,8 +10,6 @@ def _get_backend_manager():
     return _get_backend()._BackendManager
 
 
-def _get_device_class():
-    return _get_backend()._Device
 
 
 # Re-export Device type for type annotations
@@ -108,15 +106,7 @@ def list_available_devices(device_type: str = "all") -> list:
     -------
     name list : list[str]
     """
-    dev_list = list(
-        _get_backend_manager().get_backend().getDevicesList(type=device_type)
-    )
-    if not dev_list:
-        warnings.warn(
-            "No device available. Please check your system installation.",
-            RuntimeWarning,
-        )
-    return dev_list
+    pass
 
 
 def wait_for_kernel_to_finish(wait: bool = True, device: Device = None):
@@ -141,11 +131,7 @@ def wait_for_kernel_to_finish(wait: bool = True, device: Device = None):
 
 def info():
     """Print information about the devices available on the system"""
-    device_info = [
-        f"{idx} - {select_device(device).info}"
-        for idx, device in enumerate(list_available_devices())
-    ]
-    print("".join(device_info))
+    pass
 
 
 def _default_initialisation():

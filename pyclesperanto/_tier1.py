@@ -40,7 +40,7 @@ def absolute(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_absolute
     """
-    return _get_backend()._absolute(device, input_image, output_image)
+    pass
 
 
 @plugin_function
@@ -64,7 +64,7 @@ def sin(
     -------
     Image
     """
-    return _get_backend()._sin(device, input_image, output_image)
+    pass
 
 
 @plugin_function
@@ -88,7 +88,7 @@ def cos(
     -------
     Image
     """
-    return _get_backend()._cos(device, input_image, output_image)
+    pass
 
 
 @plugin_function
@@ -112,7 +112,7 @@ def tan(
     -------
     Image
     """
-    return _get_backend()._tan(device, input_image, output_image)
+    pass
 
 
 @plugin_function
@@ -136,7 +136,7 @@ def asin(
     -------
     Image
     """
-    return _get_backend()._asin(device, input_image, output_image)
+    pass
 
 
 @plugin_function
@@ -160,7 +160,7 @@ def acos(
     -------
     Image
     """
-    return _get_backend()._acos(device, input_image, output_image)
+    pass
 
 
 @plugin_function
@@ -184,7 +184,7 @@ def atan(
     -------
     Image
     """
-    return _get_backend()._atan(device, input_image, output_image)
+    pass
 
 
 @plugin_function
@@ -208,7 +208,7 @@ def sinh(
     -------
     Image
     """
-    return _get_backend()._sinh(device, input_image, output_image)
+    pass
 
 
 @plugin_function
@@ -232,7 +232,7 @@ def cosh(
     -------
     Image
     """
-    return _get_backend()._cosh(device, input_image, output_image)
+    pass
 
 
 @plugin_function
@@ -256,7 +256,7 @@ def tanh(
     -------
     Image
     """
-    return _get_backend()._tanh(device, input_image, output_image)
+    pass
 
 
 @plugin_function(categories=["combine", "in assistant"])
@@ -294,9 +294,7 @@ def add_images_weighted(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_addImagesWeighted
     """
-    return _get_backend()._add_images_weighted(
-        device, input_image0, input_image1, output_image, float(factor1), float(factor2)
-    )
+    pass
 
 
 @plugin_function(categories=["filter", "in assistant"])
@@ -328,9 +326,7 @@ def add_image_and_scalar(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_addImageAndScalar
     """
-    return _get_backend()._add_image_and_scalar(
-        device, input_image, output_image, float(scalar)
-    )
+    pass
 
 
 @plugin_function(
@@ -372,7 +368,7 @@ def binary_and(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_binaryAnd
     """
-    return _get_backend()._binary_and(device, input_image0, input_image1, output_image)
+    pass
 
 
 @plugin_function(
@@ -408,7 +404,7 @@ def binary_edge_detection(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_binaryEdgeDetection
     """
-    return _get_backend()._binary_edge_detection(device, input_image, output_image)
+    pass
 
 
 @plugin_function(
@@ -446,7 +442,7 @@ def binary_not(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_binaryNot
     """
-    return _get_backend()._binary_not(device, input_image, output_image)
+    pass
 
 
 @plugin_function(
@@ -488,7 +484,7 @@ def binary_or(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_binaryOr
     """
-    return _get_backend()._binary_or(device, input_image0, input_image1, output_image)
+    pass
 
 
 @plugin_function(
@@ -527,9 +523,7 @@ def binary_subtract(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_binarySubtract
     """
-    return _get_backend()._binary_subtract(
-        device, input_image0, input_image1, output_image
-    )
+    pass
 
 
 @plugin_function(
@@ -571,7 +565,7 @@ def binary_xor(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_binaryXOr
     """
-    return _get_backend()._binary_xor(device, input_image0, input_image1, output_image)
+    pass
 
 
 @plugin_function(categories=["filter", "binary processing"])
@@ -596,7 +590,7 @@ def binary_supinf(
     -------
     Image
     """
-    return _get_backend()._binary_supinf(device, input_image, output_image)
+    pass
 
 
 @plugin_function(categories=["filter", "binary processing"])
@@ -621,7 +615,7 @@ def binary_infsup(
     -------
     Image
     """
-    return _get_backend()._binary_infsup(device, input_image, output_image)
+    pass
 
 
 @plugin_function
@@ -655,9 +649,7 @@ def block_enumerate(
     -------
     Image
     """
-    return _get_backend()._block_enumerate(
-        device, input_image0, input_image1, output_image, int(blocksize)
-    )
+    pass
 
 
 @plugin_function
@@ -692,9 +684,7 @@ def circular_shift(
     -------
     Image
     """
-    return _get_backend()._circular_shift(
-        device, input_image, output_image, int(shift_x), int(shift_y), int(shift_z)
-    )
+    pass
 
 
 @plugin_function(categories=["filter", "combine", "in assistant"])
@@ -726,7 +716,7 @@ def convolve(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_convolve
     """
-    return _get_backend()._convolve(device, input_image0, input_image1, output_image)
+    pass
 
 
 @plugin_function
@@ -754,7 +744,7 @@ def copy(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_copy
     """
-    return _get_backend()._copy(device, input_image, output_image)
+    pass
 
 
 @plugin_function
@@ -787,9 +777,7 @@ def copy_slice(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_copySlice
     """
-    return _get_backend()._copy_slice(
-        device, input_image, output_image, int(slice_index)
-    )
+    pass
 
 
 @plugin_function
@@ -822,9 +810,7 @@ def copy_horizontal_slice(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_copySlice
     """
-    return _get_backend()._copy_horizontal_slice(
-        device, input_image, output_image, int(slice_index)
-    )
+    pass
 
 
 @plugin_function
@@ -857,9 +843,7 @@ def copy_vertical_slice(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_copySlice
     """
-    return _get_backend()._copy_vertical_slice(
-        device, input_image, output_image, int(slice_index)
-    )
+    pass
 
 
 @plugin_function
@@ -906,17 +890,7 @@ def crop(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_crop3D
     """
-    return _get_backend()._crop(
-        device,
-        input_image,
-        output_image,
-        int(start_x),
-        int(start_y),
-        int(start_z),
-        int(width),
-        int(height),
-        int(depth),
-    )
+    pass
 
 
 @plugin_function(categories=["filter", "in assistant"])
@@ -940,7 +914,7 @@ def cubic_root(
     -------
     Image
     """
-    return _get_backend()._cubic_root(device, input_image, output_image)
+    pass
 
 
 @plugin_function(
@@ -971,7 +945,7 @@ def detect_label_edges(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_detectLabelEdges
     """
-    return _get_backend()._detect_label_edges(device, input_image, output_image)
+    pass
 
 
 @plugin_function(categories=["binary processing" "filter"])
@@ -1005,7 +979,7 @@ def dilation(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_erodeBox
     """
-    return _get_backend()._dilation(device, input_image, footprint, output_image)
+    pass
 
 
 @plugin_function(categories=["binary processing"])
@@ -1038,7 +1012,7 @@ def dilate_box(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_dilateBox
     """
-    return _get_backend()._dilate_box(device, input_image, output_image)
+    pass
 
 
 @plugin_function(categories=["binary processing"])
@@ -1069,7 +1043,7 @@ def dilate_sphere(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_dilateSphere
     """
-    return _get_backend()._dilate_sphere(device, input_image, output_image)
+    pass
 
 
 @plugin_function(categories=["binary processing"])
@@ -1116,15 +1090,7 @@ def binary_dilate(
     [1] https://clij.github.io/clij2-docs/reference_dilateBox
     [2] https://clij.github.io/clij2-docs/reference_dilateSphere
     """
-    return _get_backend()._binary_dilate(
-        device,
-        input_image,
-        output_image,
-        float(radius_x),
-        float(radius_y),
-        float(radius_z),
-        str(connectivity),
-    )
+    pass
 
 
 @plugin_function(categories=["combine", "in assistant"])
@@ -1155,9 +1121,7 @@ def divide_images(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_divideImages
     """
-    return _get_backend()._divide_images(
-        device, input_image0, input_image1, output_image
-    )
+    pass
 
 
 @plugin_function(categories=["filter", "in assistant"])
@@ -1184,9 +1148,7 @@ def divide_scalar_by_image(
     -------
     Image
     """
-    return _get_backend()._divide_scalar_by_image(
-        device, input_image, output_image, float(scalar)
-    )
+    pass
 
 
 @plugin_function(categories=["combine", "binarize", "in assistant"])
@@ -1218,7 +1180,7 @@ def equal(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_equal
     """
-    return _get_backend()._equal(device, input_image0, input_image1, output_image)
+    pass
 
 
 @plugin_function(categories=["binarize", "in assistant"])
@@ -1250,9 +1212,7 @@ def equal_constant(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_equalConstant
     """
-    return _get_backend()._equal_constant(
-        device, input_image, output_image, float(scalar)
-    )
+    pass
 
 
 @plugin_function(categories=["binary processing" "filter"])
@@ -1286,7 +1246,7 @@ def erosion(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_erodeBox
     """
-    return _get_backend()._erosion(device, input_image, footprint, output_image)
+    pass
 
 
 @plugin_function(categories=["binary processing"])
@@ -1319,7 +1279,7 @@ def erode_box(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_erodeBox
     """
-    return _get_backend()._erode_box(device, input_image, output_image)
+    pass
 
 
 @plugin_function(categories=["binary processing"])
@@ -1350,7 +1310,7 @@ def erode_sphere(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_erodeSphere
     """
-    return _get_backend()._erode_sphere(device, input_image, output_image)
+    pass
 
 
 @plugin_function(categories=["binary processing"])
@@ -1396,15 +1356,7 @@ def binary_erode(
     [1] https://clij.github.io/clij2-docs/reference_erodeBox
     [2] https://clij.github.io/clij2-docs/reference_erodeSphere
     """
-    return _get_backend()._binary_erode(
-        device,
-        input_image,
-        output_image,
-        float(radius_x),
-        float(radius_y),
-        float(radius_z),
-        str(connectivity),
-    )
+    pass
 
 
 @plugin_function(categories=["filter", "in assistant"])
@@ -1433,7 +1385,7 @@ def exponential(
     [1] https://clij.github.io/clij2-docs/reference_exponential
     [2] https://registry.khronos.org/OpenCL/sdk/3.0/docs/man/html/exp.html
     """
-    return _get_backend()._exponential(device, input_image, output_image)
+    pass
 
 
 @plugin_function(categories=["filter", "in assistant"])
@@ -1462,7 +1414,7 @@ def exponential2(
     [1] https://clij.github.io/clij2-docs/reference_exponential
     [2] https://registry.khronos.org/OpenCL/sdk/3.0/docs/man/html/exp.html
     """
-    return _get_backend()._exponential2(device, input_image, output_image)
+    pass
 
 
 @plugin_function(categories=["filter", "in assistant"])
@@ -1491,7 +1443,7 @@ def exponential10(
     [1] https://clij.github.io/clij2-docs/reference_exponential
     [2] https://registry.khronos.org/OpenCL/sdk/3.0/docs/man/html/exp.html
     """
-    return _get_backend()._exponential10(device, input_image, output_image)
+    pass
 
 
 @plugin_function
@@ -1528,9 +1480,7 @@ def flip(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_flip3D
     """
-    return _get_backend()._flip(
-        device, input_image, output_image, flip_x, flip_y, flip_z
-    )
+    pass
 
 
 @plugin_function(categories=["filter", "denoise", "in assistant", "bia-bob-suggestion"])
@@ -1569,14 +1519,7 @@ def gaussian_blur(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_gaussianBlur3D
     """
-    return _get_backend()._gaussian_blur(
-        device,
-        input_image,
-        output_image,
-        float(sigma_x),
-        float(sigma_y),
-        float(sigma_z),
-    )
+    pass
 
 
 @plugin_function(categories=["filter", "in assistant"])
@@ -1621,17 +1564,7 @@ def gaussian_derivative(
     -------
     Image
     """
-    return _get_backend()._gaussian_derivative(
-        device,
-        input_image,
-        output_image,
-        float(sigma_x),
-        float(sigma_y),
-        float(sigma_z),
-        int(order_x),
-        int(order_y),
-        int(order_z),
-    )
+    pass
 
 
 @plugin_function
@@ -1668,9 +1601,7 @@ def generate_distance_matrix(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_generateDistanceMatrix
     """
-    return _get_backend()._generate_distance_matrix(
-        device, coordinate_list1, coordinate_list2, distance_matrix_destination
-    )
+    pass
 
 
 @plugin_function(categories=["filter", "edge detection", "in assistant"])
@@ -1700,7 +1631,7 @@ def gradient_x(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_gradientX
     """
-    return _get_backend()._gradient_x(device, input_image, output_image)
+    pass
 
 
 @plugin_function(categories=["filter", "edge detection", "in assistant"])
@@ -1730,7 +1661,7 @@ def gradient_y(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_gradientY
     """
-    return _get_backend()._gradient_y(device, input_image, output_image)
+    pass
 
 
 @plugin_function(categories=["filter", "edge detection", "in assistant"])
@@ -1760,7 +1691,7 @@ def gradient_z(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_gradientZ
     """
-    return _get_backend()._gradient_z(device, input_image, output_image)
+    pass
 
 
 @plugin_function(categories=["combine", "binarize", "in assistant"])
@@ -1792,7 +1723,7 @@ def greater(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_greater
     """
-    return _get_backend()._greater(device, input_image0, input_image1, output_image)
+    pass
 
 
 @plugin_function(categories=["binarize", "in assistant"])
@@ -1824,9 +1755,7 @@ def greater_constant(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_greaterConstant
     """
-    return _get_backend()._greater_constant(
-        device, input_image, output_image, float(scalar)
-    )
+    pass
 
 
 @plugin_function(categories=["combine", "binarize", "in assistant"])
@@ -1858,9 +1787,7 @@ def greater_or_equal(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_greaterOrEqual
     """
-    return _get_backend()._greater_or_equal(
-        device, input_image0, input_image1, output_image
-    )
+    pass
 
 
 @plugin_function(categories=["binarize", "in assistant"])
@@ -1892,9 +1819,7 @@ def greater_or_equal_constant(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_greaterOrEqualConstant
     """
-    return _get_backend()._greater_or_equal_constant(
-        device, input_image, output_image, float(scalar)
-    )
+    pass
 
 
 @plugin_function
@@ -1933,9 +1858,7 @@ def hessian_eigenvalues(
     -------
     Image
     """
-    return _get_backend()._hessian_eigenvalues(
-        device, input_image, small_eigenvalue, middle_eigenvalue, large_eigenvalue
-    )
+    pass
 
 
 @plugin_function(categories=["filter", "edge detection", "in assistant"])
@@ -1963,7 +1886,7 @@ def laplace_box(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_laplaceBox
     """
-    return _get_backend()._laplace_box(device, input_image, output_image)
+    pass
 
 
 @plugin_function(categories=["filter", "edge detection"])
@@ -1991,7 +1914,7 @@ def laplace_diamond(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_laplaceDiamond
     """
-    return _get_backend()._laplace_diamond(device, input_image, output_image)
+    pass
 
 
 @plugin_function(categories=["filter", "edge detection"])
@@ -2023,7 +1946,7 @@ def laplace(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_laplaceDiamond
     """
-    return _get_backend()._laplace(device, input_image, output_image, str(connectivity))
+    pass
 
 
 @plugin_function(categories=["filter", "combine", "in assistant"])
@@ -2050,9 +1973,7 @@ def local_cross_correlation(
     -------
     Image
     """
-    return _get_backend()._local_cross_correlation(
-        device, input_image, kernel, output_image
-    )
+    pass
 
 
 @plugin_function(categories=["filter", "in assistant"])
@@ -2082,7 +2003,7 @@ def logarithm(
     [1] https://clij.github.io/clij2-docs/reference_logarithm
     [2] https://registry.khronos.org/OpenCL/sdk/3.0/docs/man/html/log.html
     """
-    return _get_backend()._logarithm(device, input_image, output_image)
+    pass
 
 
 @plugin_function(categories=["filter", "in assistant"])
@@ -2112,7 +2033,7 @@ def logarithm2(
     [1] https://clij.github.io/clij2-docs/reference_logarithm
     [2] https://registry.khronos.org/OpenCL/sdk/3.0/docs/man/html/log.html
     """
-    return _get_backend()._logarithm2(device, input_image, output_image)
+    pass
 
 
 @plugin_function(categories=["filter", "in assistant"])
@@ -2142,7 +2063,7 @@ def logarithm10(
     [1] https://clij.github.io/clij2-docs/reference_logarithm
     [2] https://registry.khronos.org/OpenCL/sdk/3.0/docs/man/html/log.html
     """
-    return _get_backend()._logarithm10(device, input_image, output_image)
+    pass
 
 
 @plugin_function
@@ -2176,7 +2097,7 @@ def mask(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_mask
     """
-    return _get_backend()._mask(device, input_image, mask, output_image)
+    pass
 
 
 @plugin_function
@@ -2213,9 +2134,7 @@ def mask_label(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_maskLabel
     """
-    return _get_backend()._mask_label(
-        device, input_image0, input_image1, output_image, float(label)
-    )
+    pass
 
 
 @plugin_function(categories=["filter", "in assistant"])
@@ -2247,9 +2166,7 @@ def maximum_image_and_scalar(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_maximumImageAndScalar
     """
-    return _get_backend()._maximum_image_and_scalar(
-        device, input_image, output_image, float(scalar)
-    )
+    pass
 
 
 @plugin_function(categories=["combine", "in assistant"])
@@ -2281,9 +2198,7 @@ def maximum_images(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_maximumImages
     """
-    return _get_backend()._maximum_images(
-        device, input_image0, input_image1, output_image
-    )
+    pass
 
 
 @plugin_function(categories=["filter", "in assistant"])
@@ -2321,14 +2236,7 @@ def maximum_box(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_maximum3DBox
     """
-    return _get_backend()._maximum_box(
-        device,
-        input_image,
-        output_image,
-        float(radius_x),
-        float(radius_y),
-        float(radius_z),
-    )
+    pass
 
 
 @plugin_function(categories=["filter", "in assistant"])
@@ -2371,15 +2279,7 @@ def maximum_filter(
     [1] https://clij.github.io/clij2-docs/reference_maximum3DBox
     [2] https://clij.github.io/clij2-docs/reference_maximum3DSphere
     """
-    return _get_backend()._maximum_filter(
-        device,
-        input_image,
-        output_image,
-        float(radius_x),
-        float(radius_y),
-        float(radius_z),
-        str(connectivity),
-    )
+    pass
 
 
 @plugin_function(categories=["filter", "in assistant"])
@@ -2424,15 +2324,7 @@ def grayscale_dilate(
     [1] https://clij.github.io/clij2-docs/reference_minimum3DBox
     [2] https://clij.github.io/clij2-docs/reference_minimum3DSphere
     """
-    return _get_backend()._grayscale_dilate(
-        device,
-        input_image,
-        output_image,
-        float(radius_x),
-        float(radius_y),
-        float(radius_z),
-        str(connectivity),
-    )
+    pass
 
 
 @plugin_function(categories=["projection"])
@@ -2460,7 +2352,7 @@ def maximum_x_projection(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_maximumXProjection
     """
-    return _get_backend()._maximum_x_projection(device, input_image, output_image)
+    pass
 
 
 @plugin_function(categories=["projection"])
@@ -2488,7 +2380,7 @@ def maximum_y_projection(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_maximumYProjection
     """
-    return _get_backend()._maximum_y_projection(device, input_image, output_image)
+    pass
 
 
 @plugin_function(categories=["projection", "in assistant", "bia-bob-suggestion"])
@@ -2516,7 +2408,7 @@ def maximum_z_projection(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_maximumZProjection
     """
-    return _get_backend()._maximum_z_projection(device, input_image, output_image)
+    pass
 
 
 @plugin_function(categories=["filter", "denoise", "in assistant"])
@@ -2554,14 +2446,7 @@ def mean_box(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_mean3DBox
     """
-    return _get_backend()._mean_box(
-        device,
-        input_image,
-        output_image,
-        float(radius_x),
-        float(radius_y),
-        float(radius_z),
-    )
+    pass
 
 
 @plugin_function(categories=["filter", "denoise", "in assistant", "bia-bob-suggestion"])
@@ -2599,14 +2484,7 @@ def mean_sphere(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_mean3DSphere
     """
-    return _get_backend()._mean_sphere(
-        device,
-        input_image,
-        output_image,
-        float(radius_x),
-        float(radius_y),
-        float(radius_z),
-    )
+    pass
 
 
 @plugin_function(categories=["filter", "denoise", "in assistant"])
@@ -2648,15 +2526,7 @@ def mean_filter(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_mean3DSphere
     """
-    return _get_backend()._mean_filter(
-        device,
-        input_image,
-        output_image,
-        float(radius_x),
-        float(radius_y),
-        float(radius_z),
-        str(connectivity),
-    )
+    pass
 
 
 @plugin_function(categories=["projection"])
@@ -2684,7 +2554,7 @@ def mean_x_projection(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_meanXProjection
     """
-    return _get_backend()._mean_x_projection(device, input_image, output_image)
+    pass
 
 
 @plugin_function(categories=["projection"])
@@ -2712,7 +2582,7 @@ def mean_y_projection(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_meanYProjection
     """
-    return _get_backend()._mean_y_projection(device, input_image, output_image)
+    pass
 
 
 @plugin_function(categories=["projection", "in assistant", "bia-bob-suggestion"])
@@ -2740,7 +2610,7 @@ def mean_z_projection(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_meanZProjection
     """
-    return _get_backend()._mean_z_projection(device, input_image, output_image)
+    pass
 
 
 @plugin_function(categories=["filter", "denoise", "in assistant"])
@@ -2779,14 +2649,7 @@ def median_box(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_median3DBox
     """
-    return _get_backend()._median_box(
-        device,
-        input_image,
-        output_image,
-        float(radius_x),
-        float(radius_y),
-        float(radius_z),
-    )
+    pass
 
 
 @plugin_function(categories=["filter", "denoise", "in assistant"])
@@ -2825,14 +2688,7 @@ def median_sphere(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_median3DSphere
     """
-    return _get_backend()._median_sphere(
-        device,
-        input_image,
-        output_image,
-        float(radius_x),
-        float(radius_y),
-        float(radius_z),
-    )
+    pass
 
 
 @plugin_function(categories=["filter", "denoise", "in assistant"])
@@ -2875,15 +2731,7 @@ def median(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_median3DSphere
     """
-    return _get_backend()._median(
-        device,
-        input_image,
-        output_image,
-        float(radius_x),
-        float(radius_y),
-        float(radius_z),
-        str(connectivity),
-    )
+    pass
 
 
 @plugin_function(categories=["filter", "in assistant"])
@@ -2921,14 +2769,7 @@ def minimum_box(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_minimum3DBox
     """
-    return _get_backend()._minimum_box(
-        device,
-        input_image,
-        output_image,
-        float(radius_x),
-        float(radius_y),
-        float(radius_z),
-    )
+    pass
 
 
 @plugin_function(categories=["filter", "in assistant"])
@@ -2970,15 +2811,7 @@ def minimum_filter(
     [1] https://clij.github.io/clij2-docs/reference_minimum3DBox
     [2] https://clij.github.io/clij2-docs/reference_minimum3DSphere
     """
-    return _get_backend()._minimum_filter(
-        device,
-        input_image,
-        output_image,
-        float(radius_x),
-        float(radius_y),
-        float(radius_z),
-        str(connectivity),
-    )
+    pass
 
 
 @plugin_function(categories=["filter", "in assistant"])
@@ -3023,15 +2856,7 @@ def grayscale_erode(
     [1] https://clij.github.io/clij2-docs/reference_minimum3DBox
     [2] https://clij.github.io/clij2-docs/reference_minimum3DSphere
     """
-    return _get_backend()._grayscale_erode(
-        device,
-        input_image,
-        output_image,
-        float(radius_x),
-        float(radius_y),
-        float(radius_z),
-        str(connectivity),
-    )
+    pass
 
 
 @plugin_function(categories=["filter", "in assistant"])
@@ -3063,9 +2888,7 @@ def minimum_image_and_scalar(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_minimumImageAndScalar
     """
-    return _get_backend()._minimum_image_and_scalar(
-        device, input_image, output_image, float(scalar)
-    )
+    pass
 
 
 @plugin_function(categories=["combine", "in assistant"])
@@ -3097,9 +2920,7 @@ def minimum_images(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_minimumImages
     """
-    return _get_backend()._minimum_images(
-        device, input_image0, input_image1, output_image
-    )
+    pass
 
 
 @plugin_function(categories=["projection"])
@@ -3127,7 +2948,7 @@ def minimum_x_projection(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_minimumXProjection
     """
-    return _get_backend()._minimum_x_projection(device, input_image, output_image)
+    pass
 
 
 @plugin_function(categories=["projection"])
@@ -3155,7 +2976,7 @@ def minimum_y_projection(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_minimumYProjection
     """
-    return _get_backend()._minimum_y_projection(device, input_image, output_image)
+    pass
 
 
 @plugin_function(categories=["projection", "in assistant", "bia-bob-suggestion"])
@@ -3183,7 +3004,7 @@ def minimum_z_projection(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_minimumZProjection
     """
-    return _get_backend()._minimum_z_projection(device, input_image, output_image)
+    pass
 
 
 @plugin_function(categories=["label processing", "in assistant"])
@@ -3220,14 +3041,7 @@ def mode_box(
     -------
     Image
     """
-    return _get_backend()._mode_box(
-        device,
-        input_image,
-        output_image,
-        float(radius_x),
-        float(radius_y),
-        float(radius_z),
-    )
+    pass
 
 
 @plugin_function(categories=["label processing", "in assistant", "bia-bob-suggestion"])
@@ -3264,14 +3078,7 @@ def mode_sphere(
     -------
     Image
     """
-    return _get_backend()._mode_sphere(
-        device,
-        input_image,
-        output_image,
-        float(radius_x),
-        float(radius_y),
-        float(radius_z),
-    )
+    pass
 
 
 @plugin_function(categories=["label processing", "in assistant"])
@@ -3312,15 +3119,7 @@ def mode(
     -------
     Image
     """
-    return _get_backend()._mode(
-        device,
-        input_image,
-        output_image,
-        float(radius_x),
-        float(radius_y),
-        float(radius_z),
-        str(connectivity),
-    )
+    pass
 
 
 @plugin_function(categories=["combine"])
@@ -3347,9 +3146,7 @@ def modulo_images(
     -------
     Image
     """
-    return _get_backend()._modulo_images(
-        device, input_image0, input_image1, output_image
-    )
+    pass
 
 
 @plugin_function
@@ -3381,9 +3178,7 @@ def multiply_image_and_position(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_multiplyImageAndCoordinate
     """
-    return _get_backend()._multiply_image_and_position(
-        device, input_image, output_image, int(dimension)
-    )
+    pass
 
 
 @plugin_function(categories=["filter", "in assistant"])
@@ -3415,9 +3210,7 @@ def multiply_image_and_scalar(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_multiplyImageAndScalar
     """
-    return _get_backend()._multiply_image_and_scalar(
-        device, input_image, output_image, float(scalar)
-    )
+    pass
 
 
 @plugin_function(categories=["combine", "in assistant"])
@@ -3449,9 +3242,7 @@ def multiply_images(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_multiplyImages
     """
-    return _get_backend()._multiply_images(
-        device, input_image0, input_image1, output_image
-    )
+    pass
 
 
 @plugin_function
@@ -3492,9 +3283,7 @@ def nan_to_num(
     ----------
     [1] https://numpy.org/doc/stable/reference/generated/numpy.nan_to_num.html
     """
-    return _get_backend()._nan_to_num(
-        device, input_image, output_image, float(nan), float(posinf), float(neginf)
-    )
+    pass
 
 
 @plugin_function
@@ -3528,9 +3317,7 @@ def nonzero_maximum_box(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_nonzeroMaximumBox
     """
-    return _get_backend()._nonzero_maximum_box(
-        device, input_image, output_image0, output_image1
-    )
+    pass
 
 
 @plugin_function
@@ -3564,9 +3351,7 @@ def nonzero_maximum_diamond(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_nonzeroMaximumDiamond
     """
-    return _get_backend()._nonzero_maximum_diamond(
-        device, input_image, output_image0, output_image1
-    )
+    pass
 
 
 @plugin_function
@@ -3605,9 +3390,7 @@ def nonzero_maximum(
     [1] https://clij.github.io/clij2-docs/reference_nonzeroMaximumBox
     [2] https://clij.github.io/clij2-docs/reference_nonzeroMaximumDiamond
     """
-    return _get_backend()._nonzero_maximum(
-        device, input_image, output_image0, output_image1, str(connectivity)
-    )
+    pass
 
 
 @plugin_function
@@ -3641,9 +3424,7 @@ def nonzero_minimum_box(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_nonzeroMinimumBox
     """
-    return _get_backend()._nonzero_minimum_box(
-        device, input_image, output_image0, output_image1
-    )
+    pass
 
 
 @plugin_function
@@ -3677,9 +3458,7 @@ def nonzero_minimum_diamond(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_nonzeroMinimumDiamond
     """
-    return _get_backend()._nonzero_minimum_diamond(
-        device, input_image, output_image0, output_image1
-    )
+    pass
 
 
 @plugin_function
@@ -3718,9 +3497,7 @@ def nonzero_minimum(
     [1] https://clij.github.io/clij2-docs/reference_nonzeroMinimumBox
     [2] https://clij.github.io/clij2-docs/reference_nonzeroMinimumDiamond
     """
-    return _get_backend()._nonzero_minimum(
-        device, input_image, output_image0, output_image1, str(connectivity)
-    )
+    pass
 
 
 @plugin_function(categories=["combine", "binarize", "in assistant"])
@@ -3752,7 +3529,7 @@ def not_equal(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_notEqual
     """
-    return _get_backend()._not_equal(device, input_image0, input_image1, output_image)
+    pass
 
 
 @plugin_function(categories=["binarize", "in assistant"])
@@ -3784,9 +3561,7 @@ def not_equal_constant(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_notEqualConstant
     """
-    return _get_backend()._not_equal_constant(
-        device, input_image, output_image, float(scalar)
-    )
+    pass
 
 
 @plugin_function(categories=["combine", "in assistant"])
@@ -3823,14 +3598,7 @@ def paste(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_paste3D
     """
-    return _get_backend()._paste(
-        device,
-        input_image,
-        output_image,
-        int(destination_x),
-        int(destination_y),
-        int(destination_z),
-    )
+    pass
 
 
 @plugin_function
@@ -3862,9 +3630,7 @@ def onlyzero_overwrite_maximum_box(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_onlyzeroOverwriteMaximumBox
     """
-    return _get_backend()._onlyzero_overwrite_maximum_box(
-        device, input_image, flag, output_image
-    )
+    pass
 
 
 @plugin_function
@@ -3896,9 +3662,7 @@ def onlyzero_overwrite_maximum_diamond(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_onlyzeroOverwriteMaximumDiamond
     """
-    return _get_backend()._onlyzero_overwrite_maximum_diamond(
-        device, input_image, flag, output_image
-    )
+    pass
 
 
 @plugin_function
@@ -3934,9 +3698,7 @@ def onlyzero_overwrite_maximum(
     [1] https://clij.github.io/clij2-docs/reference_onlyzeroOverwriteMaximumBox
     [2] https://clij.github.io/clij2-docs/reference_onlyzeroOverwriteMaximumDiamond
     """
-    return _get_backend()._onlyzero_overwrite_maximum(
-        device, input_image, flag, output_image, str(connectivity)
-    )
+    pass
 
 
 @plugin_function(categories=["filter", "in assistant"])
@@ -3968,7 +3730,7 @@ def power(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_power
     """
-    return _get_backend()._power(device, input_image, output_image, float(scalar))
+    pass
 
 
 @plugin_function(categories=["combine", "in assistant"])
@@ -3999,9 +3761,7 @@ def power_images(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_powerImages
     """
-    return _get_backend()._power_images(
-        device, input_image0, input_image1, output_image
-    )
+    pass
 
 
 @plugin_function(categories=["transform", "in assistant"])
@@ -4052,20 +3812,7 @@ def range(
     -------
     Image
     """
-    return _get_backend()._range(
-        device,
-        input_image,
-        output_image,
-        start_x,
-        stop_x,
-        step_x,
-        start_y,
-        stop_y,
-        step_y,
-        start_z,
-        stop_z,
-        step_z,
-    )
+    pass
 
 
 @plugin_function
@@ -4094,9 +3841,7 @@ def read_values_from_positions(
     -------
     Image
     """
-    return _get_backend()._read_values_from_positions(
-        device, input_image, list, output_image
-    )
+    pass
 
 
 @plugin_function(categories=["bia-bob-suggestion"])
@@ -4129,9 +3874,7 @@ def replace_values(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_replaceIntensities
     """
-    return _get_backend()._replace_values(
-        device, input_image0, input_image1, output_image
-    )
+    pass
 
 
 @plugin_function
@@ -4165,13 +3908,7 @@ def replace_value(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_replaceIntensity
     """
-    return _get_backend()._replace_value(
-        device,
-        input_image,
-        output_image,
-        float(value_to_replace),
-        float(value_replacement),
-    )
+    pass
 
 
 @plugin_function
@@ -4205,13 +3942,7 @@ def replace_intensity(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_replaceIntensity
     """
-    return _get_backend()._replace_intensity(
-        device,
-        input_image,
-        output_image,
-        float(value_to_replace),
-        float(value_replacement),
-    )
+    pass
 
 
 @plugin_function
@@ -4244,9 +3975,7 @@ def replace_intensities(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_replaceIntensities
     """
-    return _get_backend()._replace_intensities(
-        device, input_image0, input_image1, output_image
-    )
+    pass
 
 
 @plugin_function(categories=["filter", "in assistant", "bia-bob-suggestion"])
@@ -4284,14 +4013,7 @@ def maximum_sphere(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_maximum3DSphere
     """
-    return _get_backend()._maximum_sphere(
-        device,
-        input_image,
-        output_image,
-        float(radius_x),
-        float(radius_y),
-        float(radius_z),
-    )
+    pass
 
 
 @plugin_function(categories=["filter", "in assistant", "bia-bob-suggestion"])
@@ -4329,14 +4051,7 @@ def minimum_sphere(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_minimum3DSphere
     """
-    return _get_backend()._minimum_sphere(
-        device,
-        input_image,
-        output_image,
-        float(radius_x),
-        float(radius_y),
-        float(radius_z),
-    )
+    pass
 
 
 @plugin_function
@@ -4368,7 +4083,7 @@ def multiply_matrix(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_multiplyMatrix
     """
-    return _get_backend()._multiply_matrix(device, matrix1, matrix2, matrix_destination)
+    pass
 
 
 @plugin_function
@@ -4407,16 +4122,7 @@ def pad(
     -------
     Image
     """
-    return _get_backend()._pad(
-        device,
-        input_image,
-        output_image,
-        int(size_x),
-        int(size_y),
-        int(size_z),
-        float(value),
-        center,
-    )
+    pass
 
 
 @plugin_function
@@ -4452,9 +4158,7 @@ def unpad(
     -------
     Image
     """
-    return _get_backend()._unpad(
-        device, input_image, output_image, int(size_x), int(size_y), int(size_z), center
-    )
+    pass
 
 
 @plugin_function(categories=["filter", "in assistant"])
@@ -4482,7 +4186,7 @@ def reciprocal(
     ----------
     [1] https://numpy.org/doc/stable/reference/generated/numpy.reciprocal.html
     """
-    return _get_backend()._reciprocal(device, input_image, output_image)
+    pass
 
 
 @plugin_function
@@ -4509,7 +4213,7 @@ def set(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_set
     """
-    return _get_backend()._set(device, input_image, float(scalar))
+    pass
 
 
 @plugin_function
@@ -4540,9 +4244,7 @@ def set_column(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_setColumn
     """
-    return _get_backend()._set_column(
-        device, input_image, int(column_index), float(value)
-    )
+    pass
 
 
 @plugin_function
@@ -4568,7 +4270,7 @@ def set_image_borders(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_setImageBorders
     """
-    return _get_backend()._set_image_borders(device, input_image, float(value))
+    pass
 
 
 @plugin_function
@@ -4599,9 +4301,7 @@ def set_plane(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_setPlane
     """
-    return _get_backend()._set_plane(
-        device, input_image, int(plane_index), float(value)
-    )
+    pass
 
 
 @plugin_function
@@ -4623,7 +4323,7 @@ def set_ramp_x(input_image: Image, device: Optional[Device] = None) -> Image:
     ----------
     [1] https://clij.github.io/clij2-docs/reference_setRampX
     """
-    return _get_backend()._set_ramp_x(device, input_image)
+    pass
 
 
 @plugin_function
@@ -4645,7 +4345,7 @@ def set_ramp_y(input_image: Image, device: Optional[Device] = None) -> Image:
     ----------
     [1] https://clij.github.io/clij2-docs/reference_setRampY
     """
-    return _get_backend()._set_ramp_y(device, input_image)
+    pass
 
 
 @plugin_function
@@ -4667,7 +4367,7 @@ def set_ramp_z(input_image: Image, device: Optional[Device] = None) -> Image:
     ----------
     [1] https://clij.github.io/clij2-docs/reference_setRampZ
     """
-    return _get_backend()._set_ramp_z(device, input_image)
+    pass
 
 
 @plugin_function
@@ -4698,7 +4398,7 @@ def set_row(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_setRow
     """
-    return _get_backend()._set_row(device, input_image, int(row_index), float(value))
+    pass
 
 
 @plugin_function
@@ -4725,9 +4425,7 @@ def set_nonzero_pixels_to_pixelindex(
     -------
     Image
     """
-    return _get_backend()._set_nonzero_pixels_to_pixelindex(
-        device, input_image, output_image, int(offset)
-    )
+    pass
 
 
 @plugin_function
@@ -4755,7 +4453,7 @@ def set_where_x_equals_y(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_setWhereXequalsY
     """
-    return _get_backend()._set_where_x_equals_y(device, input_image, float(value))
+    pass
 
 
 @plugin_function
@@ -4783,7 +4481,7 @@ def set_where_x_greater_than_y(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_setWhereXgreaterThanY
     """
-    return _get_backend()._set_where_x_greater_than_y(device, input_image, float(value))
+    pass
 
 
 @plugin_function
@@ -4811,7 +4509,7 @@ def set_where_x_smaller_than_y(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_setWhereXsmallerThanY
     """
-    return _get_backend()._set_where_x_smaller_than_y(device, input_image, float(value))
+    pass
 
 
 @plugin_function
@@ -4837,7 +4535,7 @@ def sign(
     -------
     Image
     """
-    return _get_backend()._sign(device, input_image, output_image)
+    pass
 
 
 @plugin_function(categories=["combine", "binarize", "in assistant"])
@@ -4869,7 +4567,7 @@ def smaller(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_smaller
     """
-    return _get_backend()._smaller(device, input_image0, input_image1, output_image)
+    pass
 
 
 @plugin_function(categories=["binarize", "in assistant"])
@@ -4901,9 +4599,7 @@ def smaller_constant(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_smallerConstant
     """
-    return _get_backend()._smaller_constant(
-        device, input_image, output_image, float(scalar)
-    )
+    pass
 
 
 @plugin_function(categories=["combine", "binarize", "in assistant"])
@@ -4935,9 +4631,7 @@ def smaller_or_equal(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_smallerOrEqual
     """
-    return _get_backend()._smaller_or_equal(
-        device, input_image0, input_image1, output_image
-    )
+    pass
 
 
 @plugin_function(categories=["binarize", "in assistant"])
@@ -4969,9 +4663,7 @@ def smaller_or_equal_constant(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_smallerOrEqualConstant
     """
-    return _get_backend()._smaller_or_equal_constant(
-        device, input_image, output_image, float(scalar)
-    )
+    pass
 
 
 @plugin_function(
@@ -5002,7 +4694,7 @@ def sobel(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_sobel
     """
-    return _get_backend()._sobel(device, input_image, output_image)
+    pass
 
 
 @plugin_function(categories=["filter", "in assistant"])
@@ -5026,7 +4718,7 @@ def square_root(
     -------
     Image
     """
-    return _get_backend()._square_root(device, input_image, output_image)
+    pass
 
 
 @plugin_function(categories=["projection"])
@@ -5055,7 +4747,7 @@ def std_x_projection(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_standardDeviationXProjection
     """
-    return _get_backend()._std_x_projection(device, input_image, output_image)
+    pass
 
 
 @plugin_function(categories=["projection"])
@@ -5084,7 +4776,7 @@ def std_y_projection(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_standardDeviationYProjection
     """
-    return _get_backend()._std_y_projection(device, input_image, output_image)
+    pass
 
 
 @plugin_function(categories=["projection", "in assistant", "bia-bob-suggestion"])
@@ -5113,7 +4805,7 @@ def std_z_projection(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_standardDeviationZProjection
     """
-    return _get_backend()._std_z_projection(device, input_image, output_image)
+    pass
 
 
 @plugin_function(categories=["filter", "in assistant"])
@@ -5144,9 +4836,7 @@ def subtract_image_from_scalar(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_subtractImageFromScalar
     """
-    return _get_backend()._subtract_image_from_scalar(
-        device, input_image, output_image, float(scalar)
-    )
+    pass
 
 
 @plugin_function
@@ -5175,9 +4865,7 @@ def sum_reduction_x(
     -------
     Image
     """
-    return _get_backend()._sum_reduction_x(
-        device, input_image, output_image, int(blocksize)
-    )
+    pass
 
 
 @plugin_function(categories=["projection"])
@@ -5205,7 +4893,7 @@ def sum_x_projection(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_sumXProjection
     """
-    return _get_backend()._sum_x_projection(device, input_image, output_image)
+    pass
 
 
 @plugin_function(categories=["projection"])
@@ -5233,7 +4921,7 @@ def sum_y_projection(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_sumYProjection
     """
-    return _get_backend()._sum_y_projection(device, input_image, output_image)
+    pass
 
 
 @plugin_function(categories=["projection", "in assistant", "bia-bob-suggestion"])
@@ -5261,7 +4949,7 @@ def sum_z_projection(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_sumZProjection
     """
-    return _get_backend()._sum_z_projection(device, input_image, output_image)
+    pass
 
 
 @plugin_function(categories=["transform"])
@@ -5289,7 +4977,7 @@ def transpose_xy(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_transposeXY
     """
-    return _get_backend()._transpose_xy(device, input_image, output_image)
+    pass
 
 
 @plugin_function(categories=["transform"])
@@ -5317,7 +5005,7 @@ def transpose_xz(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_transposeXZ
     """
-    return _get_backend()._transpose_xz(device, input_image, output_image)
+    pass
 
 
 @plugin_function(categories=["transform"])
@@ -5345,7 +5033,7 @@ def transpose_yz(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_transposeYZ
     """
-    return _get_backend()._transpose_yz(device, input_image, output_image)
+    pass
 
 
 @plugin_function
@@ -5374,7 +5062,7 @@ def undefined_to_zero(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_undefinedToZero
     """
-    return _get_backend()._undefined_to_zero(device, input_image, output_image)
+    pass
 
 
 @plugin_function(categories=["filter", "edge detection", "in assistant"])
@@ -5413,14 +5101,7 @@ def variance_box(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_varianceBox
     """
-    return _get_backend()._variance_box(
-        device,
-        input_image,
-        output_image,
-        float(radius_x),
-        float(radius_y),
-        float(radius_z),
-    )
+    pass
 
 
 @plugin_function(categories=["filter", "edge detection", "in assistant"])
@@ -5459,14 +5140,7 @@ def variance_sphere(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_varianceSphere
     """
-    return _get_backend()._variance_sphere(
-        device,
-        input_image,
-        output_image,
-        float(radius_x),
-        float(radius_y),
-        float(radius_z),
-    )
+    pass
 
 
 @plugin_function(categories=["filter", "edge detection", "in assistant"])
@@ -5509,15 +5183,7 @@ def variance_filter(
     [1] https://clij.github.io/clij2-docs/reference_varianceBox
     [2] https://clij.github.io/clij2-docs/reference_varianceSphere
     """
-    return _get_backend()._variance_filter(
-        device,
-        input_image,
-        output_image,
-        float(radius_x),
-        float(radius_y),
-        float(radius_z),
-        str(connectivity),
-    )
+    pass
 
 
 @plugin_function
@@ -5547,7 +5213,7 @@ def write_values_to_positions(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_writeValuesToPositions
     """
-    return _get_backend()._write_values_to_positions(device, input_image, output_image)
+    pass
 
 
 @plugin_function(categories=["projection", "in assistant"])
@@ -5573,9 +5239,7 @@ def x_position_of_maximum_x_projection(
     -------
     Image
     """
-    return _get_backend()._x_position_of_maximum_x_projection(
-        device, input_image, output_image
-    )
+    pass
 
 
 @plugin_function(categories=["projection", "in assistant"])
@@ -5601,9 +5265,7 @@ def x_position_of_minimum_x_projection(
     -------
     Image
     """
-    return _get_backend()._x_position_of_minimum_x_projection(
-        device, input_image, output_image
-    )
+    pass
 
 
 @plugin_function(categories=["projection", "in assistant"])
@@ -5629,9 +5291,7 @@ def y_position_of_maximum_y_projection(
     -------
     Image
     """
-    return _get_backend()._y_position_of_maximum_y_projection(
-        device, input_image, output_image
-    )
+    pass
 
 
 @plugin_function(categories=["projection", "in assistant"])
@@ -5657,9 +5317,7 @@ def y_position_of_minimum_y_projection(
     -------
     Image
     """
-    return _get_backend()._y_position_of_minimum_y_projection(
-        device, input_image, output_image
-    )
+    pass
 
 
 @plugin_function(categories=["projection", "in assistant"])
@@ -5685,9 +5343,7 @@ def z_position_of_maximum_z_projection(
     -------
     Image
     """
-    return _get_backend()._z_position_of_maximum_z_projection(
-        device, input_image, output_image
-    )
+    pass
 
 
 @plugin_function(categories=["projection", "in assistant"])
@@ -5713,9 +5369,7 @@ def z_position_of_minimum_z_projection(
     -------
     Image
     """
-    return _get_backend()._z_position_of_minimum_z_projection(
-        device, input_image, output_image
-    )
+    pass
 
 
 @plugin_function(categories=["projection"])
@@ -5747,9 +5401,7 @@ def z_position_projection(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_zPositionProjection
     """
-    return _get_backend()._z_position_projection(
-        device, input_image, position, output_image
-    )
+    pass
 
 
 @plugin_function
@@ -5776,9 +5428,7 @@ def mean_of_touching_neighbors(
     -------
     Image
     """
-    return _get_backend()._mean_of_touching_neighbors(
-        device, vector, matrix, output_image
-    )
+    pass
 
 
 @plugin_function
@@ -5805,9 +5455,7 @@ def median_of_touching_neighbors(
     -------
     Image
     """
-    return _get_backend()._median_of_touching_neighbors(
-        device, vector, matrix, output_image
-    )
+    pass
 
 
 @plugin_function
@@ -5834,9 +5482,7 @@ def minimum_of_touching_neighbors(
     -------
     Image
     """
-    return _get_backend()._minimum_of_touching_neighbors(
-        device, vector, matrix, output_image
-    )
+    pass
 
 
 @plugin_function
@@ -5863,9 +5509,7 @@ def maximum_of_touching_neighbors(
     -------
     Image
     """
-    return _get_backend()._maximum_of_touching_neighbors(
-        device, vector, matrix, output_image
-    )
+    pass
 
 
 @plugin_function
@@ -5892,9 +5536,7 @@ def standard_deviation_of_touching_neighbors(
     -------
     Image
     """
-    return _get_backend()._standard_deviation_of_touching_neighbors(
-        device, vector, matrix, output_image
-    )
+    pass
 
 
 @plugin_function
@@ -5921,9 +5563,7 @@ def mode_of_touching_neighbors(
     -------
     Image
     """
-    return _get_backend()._mode_of_touching_neighbors(
-        device, vector, matrix, output_image
-    )
+    pass
 
 
 @plugin_function(categories=["filter", "in assistant"])
@@ -5948,7 +5588,7 @@ def ceil(
     -------
     Image
     """
-    return _get_backend()._ceil(device, input_image, output_image)
+    pass
 
 
 @plugin_function(categories=["filter", "in assistant"])
@@ -5973,7 +5613,7 @@ def floor(
     -------
     Image
     """
-    return _get_backend()._floor(device, input_image, output_image)
+    pass
 
 
 @plugin_function(categories=["filter", "in assistant"])
@@ -5998,7 +5638,7 @@ def round(
     -------
     Image
     """
-    return _get_backend()._round(device, input_image, output_image)
+    pass
 
 
 @plugin_function(categories=["filter", "in assistant"])
@@ -6022,7 +5662,7 @@ def truncate(
     -------
     Image
     """
-    return _get_backend()._truncate(device, input_image, output_image)
+    pass
 
 
 __all__ = [

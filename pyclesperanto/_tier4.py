@@ -39,7 +39,7 @@ def label_bounding_box(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_boundingBox
     """
-    return _get_backend()._label_bounding_box(device, input_image, int(label_id))
+    pass
 
 
 @plugin_function(categories=["in assistant", "combine", "bia-bob-suggestion"])
@@ -65,7 +65,7 @@ def mean_squared_error(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_meanSquaredError
     """
-    return _get_backend()._mean_squared_error(device, input_image0, input_image1)
+    pass
 
 
 @plugin_function
@@ -95,7 +95,7 @@ def spots_to_pointlist(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_spotsToPointList
     """
-    return _get_backend()._spots_to_pointlist(device, input_image, output_image)
+    pass
 
 
 @plugin_function(categories=["label processing", "in assistant", "bia-bob-suggestion"])
@@ -129,9 +129,7 @@ def relabel_sequential(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_closeIndexGapsInLabelMap
     """
-    return _get_backend()._relabel_sequential(
-        device, input_image, output_image, int(blocksize)
-    )
+    pass
 
 
 @plugin_function(categories=["binarize", "in assistant", "bia-bob-suggestion"])
@@ -190,7 +188,7 @@ def threshold_yen(
     [1] https://scikit-image.org/docs/dev/api/skimage.filters.html#skimage.filters.threshold_yen
     [2] https://ieeexplore.ieee.org/document/366472
     """
-    return _get_backend()._threshold_yen(device, input_image, output_image)
+    pass
 
 
 @plugin_function(categories=["binarize", "in assistant", "bia-bob-suggestion"])
@@ -214,7 +212,7 @@ def threshold_mean(
     -------
     Image
     """
-    return _get_backend()._threshold_mean(device, input_image, output_image)
+    pass
 
 
 @plugin_function(categories=["label measurement", "map", "in assistant", "combine"])
@@ -255,9 +253,7 @@ def parametric_map(
     [4] https://clij.github.io/clij2-docs/reference_maximumIntensityMap
     [5] https://clij.github.io/clij2-docs/reference_standardDeviationIntensityMap
     """
-    return _get_backend()._parametric_map(
-        device, labels, intensity, str(property), output_image
-    )
+    pass
 
 
 @plugin_function(categories=["label measurement", "map", "in assistant", "combine"])
@@ -290,7 +286,7 @@ def mean_intensity_map(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_meanIntensityMap
     """
-    return _get_backend()._mean_intensity_map(device, input_image, labels, output_image)
+    pass
 
 
 @plugin_function(categories=["label measurement", "map", "in assistant", "combine"])
@@ -323,9 +319,7 @@ def label_mean_intensity_map(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_meanIntensityMap
     """
-    return _get_backend()._label_mean_intensity_map(
-        device, input_image, labels, output_image
-    )
+    pass
 
 
 @plugin_function(categories=["label measurement", "map", "in assistant"])
@@ -355,7 +349,7 @@ def pixel_count_map(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_pixelCountMap
     """
-    return _get_backend()._pixel_count_map(device, input_image, output_image)
+    pass
 
 
 @plugin_function(categories=["label measurement", "map", "in assistant"])
@@ -385,7 +379,7 @@ def label_pixel_count_map(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_pixelCountMap
     """
-    return _get_backend()._label_pixel_count_map(device, input_image, output_image)
+    pass
 
 
 @plugin_function
@@ -419,9 +413,7 @@ def centroids_of_labels(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_centroidsOfLabels
     """
-    return _get_backend()._centroids_of_labels(
-        device, label_image, centroids_coordinates, include_background
-    )
+    pass
 
 
 @plugin_function(categories=["label processing", "combine"])
@@ -459,9 +451,7 @@ def remove_labels_with_map_values_out_of_range(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_excludeLabelsWithValuesOutOfRange
     """
-    return _get_backend()._remove_labels_with_map_values_out_of_range(
-        device, input_image, values, output_image, float(min_value), float(max_value)
-    )
+    pass
 
 
 @plugin_function(categories=["label processing", "combine"])
@@ -499,9 +489,7 @@ def remove_labels_with_map_values_within_range(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_excludeLabelsWithValuesWithinRange
     """
-    return _get_backend()._remove_labels_with_map_values_within_range(
-        device, input_image, values, output_image, float(min_value), float(max_value)
-    )
+    pass
 
 
 @plugin_function(categories=["label processing", "combine"])
@@ -539,14 +527,7 @@ def exclude_labels_with_map_values_out_of_range(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_excludeLabelsWithValuesOutOfRange
     """
-    return _get_backend()._exclude_labels_with_map_values_out_of_range(
-        device,
-        values_map,
-        label_map_input,
-        output_image,
-        float(minimum_value_range),
-        float(maximum_value_range),
-    )
+    pass
 
 
 @plugin_function(categories=["label processing", "combine"])
@@ -584,14 +565,7 @@ def exclude_labels_with_map_values_within_range(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_excludeLabelsWithValuesWithinRange
     """
-    return _get_backend()._exclude_labels_with_map_values_within_range(
-        device,
-        values_map,
-        label_map_input,
-        output_image,
-        float(minimum_value_range),
-        float(maximum_value_range),
-    )
+    pass
 
 
 @plugin_function(categories=["label processing", "in assistant", "map"])
@@ -622,7 +596,7 @@ def extension_ratio_map(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_extensionRatioMap
     """
-    return _get_backend()._extension_ratio_map(device, input_image, output_image)
+    pass
 
 
 @plugin_function(categories=["label processing", "in assistant", "map"])
@@ -651,7 +625,7 @@ def mean_extension_map(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_meanExtensionMap
     """
-    return _get_backend()._mean_extension_map(device, input_image, output_image)
+    pass
 
 
 @plugin_function(categories=["label processing", "in assistant", "map"])
@@ -680,7 +654,7 @@ def maximum_extension_map(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_meanExtensionMap
     """
-    return _get_backend()._maximum_extension_map(device, input_image, output_image)
+    pass
 
 
 @plugin_function(categories=["label measurement", "map", "in assistant", "combine"])
@@ -713,9 +687,7 @@ def minimum_intensity_map(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_minimumIntensityMap
     """
-    return _get_backend()._minimum_intensity_map(
-        device, input_image, labels, output_image
-    )
+    pass
 
 
 @plugin_function(categories=["label measurement", "map", "in assistant", "combine"])
@@ -748,9 +720,7 @@ def maximum_intensity_map(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_maximumIntensityMap
     """
-    return _get_backend()._maximum_intensity_map(
-        device, input_image, labels, output_image
-    )
+    pass
 
 
 @plugin_function(categories=["label measurement", "map", "in assistant", "combine"])
@@ -783,9 +753,7 @@ def standard_deviation_intensity_map(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_standardDeviationIntensityMap
     """
-    return _get_backend()._standard_deviation_intensity_map(
-        device, input_image, labels, output_image
-    )
+    pass
 
 
 @plugin_function(categories=["label processing", "in assistant", "map"])
@@ -812,7 +780,7 @@ def touching_neighbor_count_map(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_touchingNeighborCountMap
     """
-    return _get_backend()._touching_neighbor_count_map(device, labels, output_image)
+    pass
 
 
 @plugin_function
@@ -834,7 +802,7 @@ def percentile(
     -------
     float
     """
-    return _get_backend()._percentile(device, input_image, float(percentile))
+    pass
 
 
 @plugin_function
@@ -871,9 +839,7 @@ def mean_of_touching_neighbors_map(
     -------
     Image
     """
-    return _get_backend()._mean_of_touching_neighbors_map(
-        device, map, labels, output_image, int(radius), ignore_background
-    )
+    pass
 
 
 @plugin_function
@@ -910,9 +876,7 @@ def median_of_touching_neighbors_map(
     -------
     Image
     """
-    return _get_backend()._median_of_touching_neighbors_map(
-        device, map, labels, output_image, int(radius), ignore_background
-    )
+    pass
 
 
 @plugin_function
@@ -949,9 +913,7 @@ def minimum_of_touching_neighbors_map(
     -------
     Image
     """
-    return _get_backend()._minimum_of_touching_neighbors_map(
-        device, map, labels, output_image, int(radius), ignore_background
-    )
+    pass
 
 
 @plugin_function
@@ -988,9 +950,7 @@ def maximum_of_touching_neighbors_map(
     -------
     Image
     """
-    return _get_backend()._maximum_of_touching_neighbors_map(
-        device, map, labels, output_image, int(radius), ignore_background
-    )
+    pass
 
 
 @plugin_function
@@ -1027,9 +987,7 @@ def standard_deviation_of_touching_neighbors_map(
     -------
     Image
     """
-    return _get_backend()._standard_deviation_of_touching_neighbors_map(
-        device, map, labels, output_image, int(radius), ignore_background
-    )
+    pass
 
 
 @plugin_function
@@ -1066,9 +1024,7 @@ def mode_of_touching_neighbors_map(
     -------
     Image
     """
-    return _get_backend()._mode_of_touching_neighbors_map(
-        device, map, labels, output_image, int(radius), ignore_background
-    )
+    pass
 
 
 @plugin_function
@@ -1088,7 +1044,7 @@ def standard_deviation_of_all_pixels(
     -------
     float
     """
-    return _get_backend()._standard_deviation_of_all_pixels(device, input_image)
+    pass
 
 
 __all__ = [

@@ -35,7 +35,7 @@ def bounding_box(input_image: Image, device: Optional[Device] = None) -> list:
     ----------
     [1] https://clij.github.io/clij2-docs/reference_boundingBox
     """
-    return _get_backend()._bounding_box(device, input_image)
+    pass
 
 
 @plugin_function
@@ -58,7 +58,7 @@ def center_of_mass(input_image: Image, device: Optional[Device] = None) -> list:
     ----------
     [1] https://clij.github.io/clij2-docs/reference_centerOfMass
     """
-    return _get_backend()._center_of_mass(device, input_image)
+    pass
 
 
 @plugin_function
@@ -139,7 +139,7 @@ def remove_labels(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_excludeLabels
     """
-    return _get_backend()._remove_labels(device, input_image, list, output_image)
+    pass
 
 
 @plugin_function
@@ -174,7 +174,7 @@ def exclude_labels(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_excludeLabels
     """
-    return _get_backend()._exclude_labels(device, input_image, list, output_image)
+    pass
 
 
 @plugin_function(categories=["label processing", "in assistant", "bia-bob-suggestion"])
@@ -212,9 +212,7 @@ def remove_labels_on_edges(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_excludeLabelsOnEdges
     """
-    return _get_backend()._remove_labels_on_edges(
-        device, input_image, output_image, exclude_x, exclude_y, exclude_z
-    )
+    pass
 
 
 @plugin_function(categories=["label processing", "in assistant"])
@@ -252,9 +250,7 @@ def exclude_labels_on_edges(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_excludeLabelsOnEdges
     """
-    return _get_backend()._exclude_labels_on_edges(
-        device, input_image, output_image, exclude_x, exclude_y, exclude_z
-    )
+    pass
 
 
 @plugin_function
@@ -280,7 +276,7 @@ def flag_existing_labels(
     -------
     Image
     """
-    return _get_backend()._flag_existing_labels(device, input_image, output_image)
+    pass
 
 
 @plugin_function(categories=["filter", "in assistant"])
@@ -313,9 +309,7 @@ def gamma_correction(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_gammaCorrection
     """
-    return _get_backend()._gamma_correction(
-        device, input_image, output_image, float(gamma)
-    )
+    pass
 
 
 @plugin_function
@@ -349,9 +343,7 @@ def generate_binary_overlap_matrix(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_generateBinaryOverlapMatrix
     """
-    return _get_backend()._generate_binary_overlap_matrix(
-        device, input_image0, input_image1, output_image
-    )
+    pass
 
 
 @plugin_function
@@ -383,9 +375,7 @@ def generate_touch_matrix(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_generateTouchMatrix
     """
-    return _get_backend()._generate_touch_matrix(
-        device, input_image, output_image_matrix
-    )
+    pass
 
 
 @plugin_function
@@ -438,14 +428,7 @@ def histogram(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_histogram
     """
-    return _get_backend()._histogram(
-        device,
-        input_image,
-        output_image,
-        int(num_bins),
-        float(minimum_intensity),
-        float(maximum_intensity),
-    )
+    pass
 
 
 @plugin_function
@@ -475,7 +458,7 @@ def jaccard_index(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_jaccardIndex
     """
-    return _get_backend()._jaccard_index(device, input_image0, input_image1)
+    pass
 
 
 @plugin_function
@@ -505,7 +488,7 @@ def labelled_spots_to_pointlist(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_labelledSpotsToPointList
     """
-    return _get_backend()._labelled_spots_to_pointlist(device, label, dspointlistt)
+    pass
 
 
 @plugin_function
@@ -523,7 +506,7 @@ def maximum_position(input_image: Image, device: Optional[Device] = None) -> lis
     -------
     list
     """
-    return _get_backend()._maximum_position(device, input_image)
+    pass
 
 
 @plugin_function
@@ -545,7 +528,7 @@ def mean_of_all_pixels(input_image: Image, device: Optional[Device] = None) -> f
     ----------
     [1] https://clij.github.io/clij2-docs/reference_meanOfAllPixels
     """
-    return _get_backend()._mean_of_all_pixels(device, input_image)
+    pass
 
 
 @plugin_function
@@ -563,7 +546,7 @@ def minimum_position(input_image: Image, device: Optional[Device] = None) -> lis
     -------
     list
     """
-    return _get_backend()._minimum_position(device, input_image)
+    pass
 
 
 @plugin_function
@@ -601,15 +584,7 @@ def morphological_chan_vese(
     -------
     Image
     """
-    return _get_backend()._morphological_chan_vese(
-        device,
-        input_image,
-        output_image,
-        int(num_iter),
-        int(smoothing),
-        float(lambda1),
-        float(lambda2),
-    )
+    pass
 
 
 @plugin_function
@@ -641,7 +616,7 @@ def statistics_of_labelled_pixels(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_statisticsOfLabelledPixels
     """
-    return _get_backend()._statistics_of_labelled_pixels(device, intensity, label)
+    pass
 
 
 @plugin_function
@@ -674,9 +649,7 @@ def statistics_of_background_and_labelled_pixels(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_statisticsOfBackgroundAndLabelledPixels
     """
-    return _get_backend()._statistics_of_background_and_labelled_pixels(
-        device, intensity, label
-    )
+    pass
 
 
 @plugin_function(categories=["filter", "in assistant"])
@@ -715,14 +688,7 @@ def sato_filter(
     ----------
     [1] https://doi.org/10.1016/S1361-8415(98)80009-1
     """
-    return _get_backend()._sato_filter(
-        device,
-        input_image,
-        output_image,
-        float(sigma_minimum),
-        float(sigma_maximum),
-        float(sigma_step),
-    )
+    pass
 
 
 @plugin_function(categories=["filter", "in assistant"])
@@ -757,7 +723,7 @@ def tubeness(
     [1] https://imagej.net/plugins/tubeness
     [2] https://doi.org/10.1016/S1361-8415(98)80009-1
     """
-    return _get_backend()._tubeness(device, input_image, output_image, float(sigma))
+    pass
 
 
 @plugin_function
@@ -803,18 +769,7 @@ def artificial_tissue(
     -------
     Image
     """
-    return _get_backend()._artificial_tissue(
-        device,
-        int(width),
-        int(height),
-        int(depth),
-        float(delta_x),
-        float(delta_y),
-        float(delta_z),
-        float(sigma_x),
-        float(sigma_y),
-        float(sigma_z),
-    )
+    pass
 
 
 @plugin_function
@@ -842,7 +797,7 @@ def read_map_values(
     -------
     Image
     """
-    return _get_backend()._read_map_values(device, map, label, output_image)
+    pass
 
 
 @plugin_function
@@ -870,7 +825,7 @@ def read_intensities_from_map(
     -------
     Image
     """
-    return _get_backend()._read_intensities_from_map(device, label, map, output_image)
+    pass
 
 
 __all__ = [

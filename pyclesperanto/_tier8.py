@@ -41,7 +41,7 @@ def smooth_labels(
     -------
     Image
     """
-    return _get_backend()._smooth_labels(device, input_image, output_image, int(radius))
+    pass
 
 
 @plugin_function(categories=["label processing", "in assistant", "bia-bob-suggestion"])
@@ -70,9 +70,7 @@ def smooth_connected_labels(
     -------
     Image
     """
-    return _get_backend()._smooth_connected_labels(
-        device, input_image, output_image, int(radius)
-    )
+    pass
 
 
 @plugin_function
@@ -96,7 +94,7 @@ def fft(
     -------
     Image
     """
-    return _get_backend()._fft(device, input_image, output_image)
+    pass
 
 
 @plugin_function
@@ -120,7 +118,7 @@ def ifft(
     -------
     Image
     """
-    return _get_backend()._ifft(device, input_image, output_image)
+    pass
 
 
 @plugin_function
@@ -154,9 +152,7 @@ def convolve_fft(
     -------
     Image
     """
-    return _get_backend()._convolve_fft(
-        device, input_image, kernel, output_image, correlate
-    )
+    pass
 
 
 @plugin_function
@@ -199,15 +195,7 @@ def deconvolve_fft(
     -------
     Image
     """
-    return _get_backend()._deconvolve_fft(
-        device,
-        input_image,
-        psf,
-        normalization,
-        output_image,
-        int(iteration),
-        float(regularization),
-    )
+    pass
 
 
 __all__ = [

@@ -60,7 +60,7 @@ def _prepare_array(arr) -> np.ndarray:
     np.ndarray
         The converted array.
     """
-    return np.require(arr, None, "C")
+    pass
 
 
 def __str__(self) -> str:
@@ -98,23 +98,7 @@ def set(
     Array
         The array itself.
     """
-    if not isinstance(arr, (np.ndarray, Array)):
-        arr = np.array(arr)
-
-    if arr.dtype != self.dtype:
-        arr = arr.astype(self.dtype)
-
-    if region and arr.size != np.prod(region):
-        raise IndexError(
-            f"Value size mismatch the targeted region: {arr.size} != {np.prod(region)} ({arr.shape} != {tuple(np.squeeze(region))})"
-        )
-    elif not region and self.size != arr.size:
-        raise IndexError(
-            f"Value size mismatch the targeted region: {self.size} != {arr.size} ({self.shape} != {arr.shape})"
-        )
-
-    self._write(_prepare_array(arr), origin, region)
-    return self
+    pass
 
 
 def get(
@@ -173,12 +157,7 @@ def to_device(cls, arr, *args, **kwargs):
     Array
         The converted array.
     """
-    warnings.warn(
-        "Array.to_device is deprecated and will be removed in a future release. Please use Array.from_array instead.",
-        DeprecationWarning,
-        stacklevel=2,
-    )
-    return cls.from_array(arr, *args, **kwargs)
+    pass
 
 
 def from_array(cls, arr, dtype=None, mtype="buffer", device=None):
@@ -307,9 +286,7 @@ def zeros(cls, shape, dtype=None, mtype="buffer", device=None):
     Array
         The created array.
     """
-    new_array = cls.empty(shape=shape, dtype=dtype, mtype=mtype, device=device)
-    new_array.fill(0)
-    return new_array
+    pass
 
 
 def zeros_like(cls, arr, dtype=None, mtype="buffer", device=None):
@@ -332,9 +309,7 @@ def zeros_like(cls, arr, dtype=None, mtype="buffer", device=None):
     Array
         The created array.
     """
-    if dtype is None:
-        dtype = arr.dtype
-    return cls.zeros(shape=arr.shape, dtype=dtype, mtype=mtype, device=device)
+    pass
 
 
 def ones(cls, shape, dtype=None, *, mtype="buffer", device=None):
@@ -356,9 +331,7 @@ def ones(cls, shape, dtype=None, *, mtype="buffer", device=None):
     Array
         The created array.
     """
-    new_array = cls.empty(shape=shape, dtype=dtype, mtype=mtype, device=device)
-    new_array.fill(1)
-    return new_array
+    pass
 
 
 def ones_like(cls, arr, dtype=None, mtype="buffer", device=None):
@@ -381,21 +354,12 @@ def ones_like(cls, arr, dtype=None, mtype="buffer", device=None):
     Array
         The created array.
     """
-    if dtype is None:
-        dtype = arr.dtype
-    return cls.ones(shape=arr.shape, dtype=dtype, mtype=mtype, device=device)
+    pass
 
 
 def T(self):
     """Transpose the Array. Only works for 2D and 3D arrays."""
-    from ._tier1 import transpose_xy, transpose_xz
-
-    if len(self.shape) == 2:
-        return transpose_xy(self)
-    elif len(self.shape) == 3:
-        return transpose_xz(self)
-    else:
-        return self
+    pass
 
 
 def __array_ufunc__(self, ufunc, method, *inputs, **kwargs):
@@ -417,23 +381,7 @@ def _reset_array_patch():
     2. Methods are re-patched onto the new class
     3. Module-level bindings are updated so cle.Array points to the new backend
     """
-    global _array_patched
-    _array_patched = False
-
-    # Re-patch the Array class with the new backend
-    _patch_array_class()
-
-    # Update module-level bindings in pyclesperanto/__init__.py
-    # so that cle.Array always refers to the current backend's Array class
-    import sys
-
-    init_module = sys.modules.get("pyclesperanto")
-    if init_module is not None:
-        try:
-            setattr(init_module, "Array", Array)
-            setattr(init_module, "Image", Image)
-        except Exception:
-            pass  # Ignore any errors updating bindings
+    pass
 
 
 def __dlpack__(self, stream=None, version=(1, 0)):
@@ -474,68 +422,7 @@ def from_dlpack(cls, dltensor, *, device=None, copy=None):
     Array
         A cle Array sharing or copying the data from dltensor.
     """
-    # DLPack device type constants
-    _DLPACK_DEVICE_CPU = 1
-    _DLPACK_DEVICE_CUDA = 2
-    _DLPACK_DEVICE_OPENCL = 4
-    _DLPACK_DEVICE_METAL = 8
-
-    # get target device (default to current)
-    target_device = device if device is not None else get_device()
-
-    # --- resolve source device type ---
-    if hasattr(dltensor, "__dlpack_device__"):
-        src_device_type, src_device_id = dltensor.__dlpack_device__()
-    else:
-        # raw capsule — assume same device
-        src_device_type, src_device_id = None, None
-
-    # Determine whether source is on the same device as target
-    target_is_cuda = target_device.type.name.upper() == "CUDA"
-    target_is_opencl = target_device.type.name.upper() == "OPENCL"
-    target_is_metal = target_device.type.name.upper() == "METAL"
-
-    # Determine source device type
-    src_is_cuda = src_device_type == _DLPACK_DEVICE_CUDA
-    src_is_opencl = src_device_type == _DLPACK_DEVICE_OPENCL
-    src_is_metal = src_device_type == _DLPACK_DEVICE_METAL
-    src_is_cpu = src_device_type == _DLPACK_DEVICE_CPU
-
-    same_device = (
-        (target_is_cuda and src_is_cuda and src_device_id == target_device.index)
-        or (target_is_opencl and src_is_opencl and src_device_id == target_device.index)
-        or (target_is_metal and src_is_metal and src_device_id == target_device.index)
-    )
-
-    # Metal zero-copy DLPack import is not yet supported in the C++ backend;
-    # force a copy through the host for Metal sources.
-    needs_copy = (
-        copy is True  # user forced copy
-        or src_is_cpu  # source is CPU — always need to upload
-        or src_is_metal  # Metal zero-copy not yet supported
-        or not same_device  # different GPU device
-    )
-
-    if copy is False and needs_copy:
-        raise ValueError(
-            f"copy=False requested but source device ({src_device_type}, {src_device_id}) "
-            f"differs from target device ({target_device.type}, {target_device.index})"
-        )
-
-    if needs_copy or src_is_cpu:
-        # Materialise to numpy then upload to target device
-        if hasattr(dltensor, "cpu"):
-            # PyTorch-like: move to CPU first, then convert
-            np_arr = np.asarray(dltensor.cpu())
-        elif hasattr(dltensor, "get"):
-            # cle Array or CuPy-like
-            np_arr = np.asarray(dltensor.get())
-        else:
-            np_arr = np.from_dlpack(dltensor)
-        return cls.from_array(np_arr, device=target_device)
-
-    # Zero-copy path: same device, wrap the DLPack capsule directly
-    return cls._from_dlpack(dltensor, target_device)
+    pass
 
 
 def _patch_array_class():

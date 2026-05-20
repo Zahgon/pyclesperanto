@@ -47,9 +47,7 @@ def affine_transform(
     -------
     Image
     """
-    return _get_backend()._affine_transform(
-        device, input_image, output_image, transform_matrix, interpolate, resize
-    )
+    pass
 
 
 @plugin_function(categories=["label", "in assistant"])
@@ -92,9 +90,7 @@ def eroded_otsu_labeling(
     [1] https://github.com/biovoxxel/bv3dbox
     [2] https://zenodo.org/badge/latestdoi/434949702
     """
-    return _get_backend()._eroded_otsu_labeling(
-        device, input_image, output_image, int(number_of_erosions), float(outline_sigma)
-    )
+    pass
 
 
 @plugin_function(categories=["transform", "in assistant"])
@@ -147,20 +143,7 @@ def rigid_transform(
     -------
     Image
     """
-    return _get_backend()._rigid_transform(
-        device,
-        input_image,
-        output_image,
-        float(translate_x),
-        float(translate_y),
-        float(translate_z),
-        float(angle_x),
-        float(angle_y),
-        float(angle_z),
-        centered,
-        interpolate,
-        resize,
-    )
+    pass
 
 
 @plugin_function(categories=["transform", "in assistant"])
@@ -204,17 +187,7 @@ def rotate(
     -------
     Image
     """
-    return _get_backend()._rotate(
-        device,
-        input_image,
-        output_image,
-        float(angle_x),
-        float(angle_y),
-        float(angle_z),
-        centered,
-        interpolate,
-        resize,
-    )
+    pass
 
 
 @plugin_function(categories=["transform", "in assistant"])
@@ -256,17 +229,7 @@ def scale(
     -------
     Image
     """
-    return _get_backend()._scale(
-        device,
-        input_image,
-        output_image,
-        float(factor_x),
-        float(factor_y),
-        float(factor_z),
-        centered,
-        interpolate,
-        resize,
-    )
+    pass
 
 
 @plugin_function(categories=["transform", "in assistant"])
@@ -302,15 +265,7 @@ def translate(
     -------
     Image
     """
-    return _get_backend()._translate(
-        device,
-        input_image,
-        output_image,
-        float(translate_x),
-        float(translate_y),
-        float(translate_z),
-        interpolate,
-    )
+    pass
 
 
 @plugin_function
@@ -350,16 +305,7 @@ def deskew_x(
     -------
     Image
     """
-    return _get_backend()._deskew_x(
-        device,
-        input_image,
-        output_image,
-        float(angle),
-        float(voxel_size_x),
-        float(voxel_size_y),
-        float(voxel_size_z),
-        float(scale_factor),
-    )
+    pass
 
 
 @plugin_function
@@ -399,16 +345,7 @@ def deskew_y(
     -------
     Image
     """
-    return _get_backend()._deskew_y(
-        device,
-        input_image,
-        output_image,
-        float(angle),
-        float(voxel_size_x),
-        float(voxel_size_y),
-        float(voxel_size_z),
-        float(scale_factor),
-    )
+    pass
 
 
 @plugin_function(categories=["label processing", "in assistant"])
@@ -439,9 +376,7 @@ def closing_labels(
     -------
     Image
     """
-    return _get_backend()._closing_labels(
-        device, input_image, output_image, int(radius)
-    )
+    pass
 
 
 @plugin_function(categories=["label processing", "in assistant"])
@@ -470,9 +405,7 @@ def erode_connected_labels(
     -------
     Image
     """
-    return _get_backend()._erode_connected_labels(
-        device, input_image, output_image, int(radius)
-    )
+    pass
 
 
 @plugin_function(categories=["label processing", "in assistant"])
@@ -503,9 +436,7 @@ def opening_labels(
     -------
     Image
     """
-    return _get_backend()._opening_labels(
-        device, input_image, output_image, int(radius)
-    )
+    pass
 
 
 @plugin_function(categories=["label", "in assistant", "bia-bob-suggestion"])
@@ -545,9 +476,7 @@ def voronoi_otsu_labeling(
     [2] https://ieeexplore.ieee.org/document/4310076
     [3] https://en.wikipedia.org/wiki/Voronoi_diagram
     """
-    return _get_backend()._voronoi_otsu_labeling(
-        device, input_image, output_image, float(spot_sigma), float(outline_sigma)
-    )
+    pass
 
 
 __all__ = [

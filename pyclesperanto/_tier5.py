@@ -39,7 +39,7 @@ def array_equal(
     ----------
     [1] https://numpy.org/doc/stable/reference/generated/numpy.array_equal.html
     """
-    return _get_backend()._array_equal(device, input_image0, input_image1)
+    pass
 
 
 @plugin_function(
@@ -75,9 +75,7 @@ def combine_labels(
     -------
     Image
     """
-    return _get_backend()._combine_labels(
-        device, input_image0, input_image1, output_image
-    )
+    pass
 
 
 @plugin_function(categories=["label", "in assistant"])
@@ -109,9 +107,7 @@ def connected_components_labeling(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_connectedComponentsLabelingBox
     """
-    return _get_backend()._connected_components_labeling(
-        device, input_image, output_image, str(connectivity)
-    )
+    pass
 
 
 @plugin_function(categories=["label", "in assistant", "bia-bob-suggestion"])
@@ -143,9 +139,7 @@ def connected_component_labeling(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_connectedComponentsLabelingBox
     """
-    return _get_backend()._connected_component_labeling(
-        device, input_image, output_image, str(connectivity)
-    )
+    pass
 
 
 @plugin_function(categories=["label processing", "in assistant", "bia-bob-suggestion"])
@@ -173,7 +167,7 @@ def reduce_labels_to_centroids(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_reduceLabelsToCentroids
     """
-    return _get_backend()._reduce_labels_to_centroids(device, input_image, output_image)
+    pass
 
 
 @plugin_function(categories=["label processing", "in assistant"])
@@ -207,9 +201,7 @@ def filter_label_by_size(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_excludeLabelsOutsideSizeRange
     """
-    return _get_backend()._filter_label_by_size(
-        device, input_image, output_image, float(minimum_size), float(maximum_size)
-    )
+    pass
 
 
 @plugin_function(categories=["label processing", "in assistant"])
@@ -243,9 +235,7 @@ def exclude_labels_outside_size_range(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_excludeLabelsOutsideSizeRange
     """
-    return _get_backend()._exclude_labels_outside_size_range(
-        device, input_image, output_image, float(minimum_size), float(maximum_size)
-    )
+    pass
 
 
 @plugin_function(categories=["label processing", "in assistant"])
@@ -273,7 +263,7 @@ def merge_touching_labels(
     ----------
     [1] https://clij.github.io/clij2-docs/reference_excludeLabelsOutsideSizeRange
     """
-    return _get_backend()._merge_touching_labels(device, input_image, output_image)
+    pass
 
 
 @plugin_function(categories=["label measurement"])
@@ -304,9 +294,7 @@ def proximal_neighbor_count(
     -------
     Image
     """
-    return _get_backend()._proximal_neighbor_count(
-        device, input_image, output_image, float(min_distance), float(max_distance)
-    )
+    pass
 
 
 @plugin_function
@@ -341,9 +329,7 @@ def normalize(
     -------
     Image
     """
-    return _get_backend()._normalize(
-        device, input_image, output_image, float(low_percentile), float(high_percentile)
-    )
+    pass
 
 
 __all__ = [
